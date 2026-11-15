@@ -5,6 +5,11 @@ const nextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
   },
+  // /day reads its encrypted month files from disk at request time (lib/crown.js),
+  // so they must ship inside that route's serverless function.
+  outputFileTracingIncludes: {
+    '/day': ['./data/crown/*.bin'],
+  },
 };
 
 export default nextConfig;

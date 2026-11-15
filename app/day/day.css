@@ -1,5 +1,5 @@
 /* =========================================================
-   /day — The Ideal Day, live.
+   /day — The Crown Protocol, live.
    The printed A5 sheet, pinned to the wall like everything
    else on this site. Inside the paper the register switches
    to the sheet's own: Inter-ish sans, 12mm grid, white cards,
@@ -131,6 +131,60 @@
   margin-right: calc(2 * var(--pt));
 }
 
+/* ---------- Day facts ---------------------------------- */
+
+.a5 .ttl .of {
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sheet-dim);
+}
+
+.a5 .rank {
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 calc(3 * var(--pt));
+  font-size: max(11px, calc(8 * var(--pt)));
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--sheet-ink);
+  border-radius: calc(3 * var(--pt));
+}
+
+.a5 .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2.5 * var(--pt));
+  margin: 0 0 calc(4 * var(--pt));
+}
+
+.a5 .tags span {
+  padding: 0 calc(4 * var(--pt));
+  font-size: max(8.5px, calc(5.6 * var(--pt)));
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--sheet-blue-ink);
+  border: 1px solid rgba(35, 64, 143, 0.35);
+  border-radius: 999px;
+}
+
+.a5 .cmd {
+  margin: 0 0 calc(5 * var(--pt));
+  padding: calc(2.5 * var(--pt)) calc(5 * var(--pt));
+  font-size: max(10.5px, calc(7 * var(--pt)));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: pre-wrap;
+  color: var(--sheet-ink);
+  border-left: calc(1.8 * var(--pt)) solid var(--sheet-ink);
+  background: var(--sheet-card);
+}
+
 /* ---------- NOW ---------------------------------------- */
 
 .a5 .now {
@@ -253,11 +307,23 @@
   color: var(--sheet-dim);
 }
 
-.a5 .now-next {
-  margin-top: calc(1.5 * var(--pt));
-  font-weight: 700 !important;
-  color: var(--sheet-mute) !important;
+.a5 .now-o {
+  margin: calc(3 * var(--pt)) 0 0;
+  font-size: max(11px, calc(7.4 * var(--pt)));
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-line;
+  color: var(--sheet-mute);
 }
+
+.a5 .now-next {
+  margin: calc(3 * var(--pt)) 0 0;
+  font-size: max(9.5px, calc(6.2 * var(--pt)));
+  font-weight: 700;
+  color: var(--sheet-mute);
+}
+
+.a5 .now-next b { color: var(--sheet-ink); }
 
 .a5 .now-bar {
   position: absolute;
@@ -272,48 +338,6 @@
 .a5 .now.deep .now-bar { background: var(--sheet-green); }
 
 .a5 .now.is-wait .now-t { color: var(--sheet-dim); }
-
-/* ---------- Budget ------------------------------------- */
-
-.a5 .budget {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: calc(3 * var(--pt));
-  margin-bottom: calc(5 * var(--pt));
-}
-
-.a5 .bg {
-  padding: calc(3.4 * var(--pt)) calc(4 * var(--pt));
-  text-align: center;
-  color: var(--sheet-mute);
-  background: var(--sheet-card);
-  border: 1px solid var(--sheet-line);
-  border-radius: calc(6 * var(--pt));
-}
-
-.a5 .bg svg {
-  width: calc(9.6 * var(--pt));
-  height: calc(9.6 * var(--pt));
-  min-width: 13px;
-  min-height: 13px;
-}
-
-.a5 .bg span {
-  display: block;
-  margin: calc(2 * var(--pt)) 0 calc(1 * var(--pt));
-  font-size: max(8px, calc(5.6 * var(--pt)));
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sheet-dim);
-}
-
-.a5 .bg b {
-  font-size: max(12px, calc(9 * var(--pt)));
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--sheet-ink);
-}
 
 /* ---------- The sheet (rows) ---------------------------- */
 
@@ -353,9 +377,10 @@
   display: grid;
   grid-template-columns: calc(37 * var(--pt)) calc(17 * var(--pt)) 1fr calc(37 * var(--pt));
   gap: 0 calc(4 * var(--pt));
-  align-items: center;
-  padding: calc(1.3 * var(--pt)) 0;
+  align-items: start;
+  padding: calc(1.6 * var(--pt)) 0;
   border-bottom: 1px solid var(--sheet-hair);
+  cursor: pointer;
   transition: background 0.3s ease, opacity 0.3s ease;
 }
 
@@ -377,7 +402,7 @@
   min-height: 14px;
 }
 
-.a5 .r .b { min-width: 0; }
+.a5 .r .b { min-width: 0; font-size: max(10px, calc(6.6 * var(--pt))); line-height: 1.3; }
 
 .a5 .r .b b {
   font-size: max(11.5px, calc(8.1 * var(--pt)));
@@ -385,12 +410,30 @@
   letter-spacing: -0.02em;
 }
 
-.a5 .r .b em {
-  margin-left: calc(5 * var(--pt));
-  font-style: normal;
+.a5 .r .b .o {
+  display: -webkit-box;
+  margin-top: calc(0.6 * var(--pt));
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: pre-line;
   font-size: max(10px, calc(6.6 * var(--pt)));
   font-weight: 500;
+  line-height: 1.32;
   color: var(--sheet-dim);
+}
+
+.a5 .r.is-open .b .o,
+.a5 .r.is-now .b .o {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+
+.a5 .r:focus-visible {
+  outline: 2px solid var(--sheet-blue);
+  outline-offset: 2px;
 }
 
 .a5 .r .d {
@@ -500,7 +543,7 @@
 
 .a5 .r.is-marker .b b { color: var(--sheet-blue-ink); }
 
-/* ---------- Rules + foot -------------------------------- */
+/* ---------- Commandment -------------------------------- */
 
 .a5 .rules {
   padding: calc(4 * var(--pt)) calc(9 * var(--pt));
@@ -526,14 +569,59 @@
   color: var(--sheet-ink);
 }
 
-.a5 .foot {
-  margin-top: calc(3 * var(--pt));
-  font-size: max(9px, calc(5.8 * var(--pt)));
-  line-height: 1.35;
-  color: var(--pencil);
+/* ---------- The Work ----------------------------------- */
+
+.a5 .works {
+  margin-bottom: calc(4 * var(--pt));
+  padding: calc(2 * var(--pt)) calc(9 * var(--pt));
+  background: var(--sheet-card);
+  border: 1px solid var(--sheet-line);
+  border-radius: calc(8 * var(--pt));
 }
 
-.a5 .foot b { font-weight: 800; }
+.a5 .works details { border-bottom: 1px solid var(--sheet-hair); }
+.a5 .works details:last-child { border-bottom: 0; }
+
+.a5 .works summary {
+  padding: calc(2.5 * var(--pt)) 0;
+  font-size: max(10.5px, calc(7.2 * var(--pt)));
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.a5 .works details p {
+  padding: 0 0 calc(4 * var(--pt));
+  font-size: max(10.5px, calc(7 * var(--pt)));
+  line-height: 1.4;
+  white-space: pre-line;
+  color: var(--graphite);
+}
+
+/* ---------- Day links ---------------------------------- */
+
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 680px;
+  margin: 1rem auto 0;
+  font-family: var(--f-note), cursive;
+  font-size: 0.95rem;
+}
+
+.day-nav a {
+  color: var(--graphite);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(27, 26, 23, 0.35);
+}
+
+.day-nav a:hover { color: var(--thread-dark); border-bottom-color: var(--thread); }
+.day-nav .is-here { color: var(--pencil); }
+
+.a5--done { padding: 2rem 0; text-align: center; }
+.a5--done .kicker { justify-content: center; }
+.a5--done .day-nav { justify-content: center; }
 
 /* ---------- Gate + lock -------------------------------- */
 
@@ -569,9 +657,7 @@
 /* ---------- Small screens ------------------------------- */
 
 @media (max-width: 560px) {
-  .a5 .budget { grid-template-columns: repeat(3, 1fr); }
-  .a5 .r { grid-template-columns: auto auto 1fr auto; gap: 0 0.5rem; padding-block: 0.28rem; }
-  .a5 .r .b em { display: block; margin-left: 0; }
+  .a5 .r { grid-template-columns: auto auto 1fr auto; gap: 0 0.5rem; padding-block: 0.32rem; }
   .a5 .r .track { right: 3.4rem; }
   .a5 .now-body { grid-template-columns: 1fr; }
   .a5 .now-r { align-items: flex-start; text-align: left; margin-top: 0.35rem; }

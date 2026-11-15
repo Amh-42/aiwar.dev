@@ -1,9 +1,12 @@
 import { Inter } from 'next/font/google';
 import SiteNav from '../components/SiteNav';
 import Reveal from '../Reveal';
-import IdealDay from './IdealDay';
+import Link from 'next/link';
+import CrownDay from './CrownDay';
 import { lock, unlock } from './actions';
 import { isUnlocked } from '../../lib/dayAuth';
+import { crownConfigured, getDayWithEdges } from '../../lib/crown';
+import { END, START, addDays, addisNow, clampDate, isIsoDate } from '../../lib/crownDay';
 import './day.css';
 
 // The sheet's own face — the printed A5 is set in Inter, so is this.
@@ -12,8 +15,8 @@ const inter = Inter({ subsets: ['latin'], weight: ['500', '600', '700', '800'], 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'The Ideal Day — aiwar.dev',
-  description: 'One day, repeated. Private.',
+  title: 'The Crown Protocol — aiwar.dev',
+  description: 'Five years, one day at a time. Private.',
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -60,6 +63,58 @@ function Gate({ bad, configured }) {
   );
 }
 
+// Only ever called for unlocked visitors: this is where the schedule is
+// decrypted and handed to the page.
+async function Crown({ d }) {
+  const today = addisNow().iso;
+  const asked = isIsoDate(d) ? d : null;
+
+  if (!asked && today > END) {
+    return (
+      <div className="day-stage">
+        <article className="a5 a5--done">
+          <p className="kicker">
+            <span className="kdot" />
+            The Crown Protocol
+          </p>
+          <h2 className="ttl">Protocol complete.</h2>
+          <p className="sub">Year 6, Day 1.</p>
+          <p className="day-nav">
+            <Link href={`/day?d=${END}`}>← the last day</Link>
+          </p>
+        </article>
+      </div>
+    );
+  }
+
+  if (!crownConfigured()) {
+    return <p className="note-text day-note">CROWN_DATA_KEY is not set on this deployment.</p>;
+  }
+
+  const date = clampDate(asked || today);
+  const data = await getDayWithEdges(date);
+  if (!data) return <p className="note-text day-note">No page in the book for {date}.</p>;
+
+  const isToday = date === today;
+  return (
+    <>
+      <nav className="day-nav" aria-label="Days">
+        {date > START ? <Link href={`/day?d=${addDays(date, -1)}`}>← Day {data.day.n - 1}</Link> : <span />}
+        {isToday ? <span className="is-here">today</span> : <Link href="/day">Today</Link>}
+        {date < END ? <Link href={`/day?d=${addDays(date, 1)}`}>Day {data.day.n + 1} →</Link> : <span />}
+      </nav>
+      <CrownDay
+        key={date}
+        day={data.day}
+        prevLast={data.prevLast}
+        nextWake={data.nextWake}
+        isToday={isToday}
+        follow={isToday && !asked}
+      />
+    </>
+  );
+}
+
 export default async function DayPage({ searchParams }) {
   const sp = await searchParams;
   const configured = Boolean(process.env.IDEAL_DAY_KEY);
@@ -74,14 +129,14 @@ export default async function DayPage({ searchParams }) {
           <section className="page-head day-head">
             <div className="wrap">
               <p className="eyebrow">pinned above the desk · live</p>
-              <h1 className="h-hand">The Ideal Day</h1>
+              <h1 className="h-hand">The Crown Protocol</h1>
               <p className="note-text day-note">
-                Same sheet as the one in the closet. The blue line is now.
+                Five years, one day at a time. The blue line is now.
               </p>
             </div>
           </section>
           <div className={`wrap ${inter.variable}`}>
-            <IdealDay />
+            <Crown d={sp?.d} />
             <form action={lock} className="day-lock">
               <button type="submit">take it down</button>
             </form>
