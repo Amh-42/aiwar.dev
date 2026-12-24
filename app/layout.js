@@ -1,4 +1,4 @@
-import { Anton, Caveat, Instrument_Sans } from 'next/font/google';
+import { Anton, Caveat, Architects_Daughter, Instrument_Sans } from 'next/font/google';
 import './globals.css';
 import './redesign.css';
 
@@ -16,6 +16,15 @@ const caveat = Caveat({
   subsets: ['latin'],
   variable: '--f-hand',
   display: 'swap',
+});
+
+// The drafting pen, now only for the /day sheet.
+const architects = Architects_Daughter({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--f-sheet',
+  display: 'swap',
+  preload: false,
 });
 
 // Body copy and labels.
@@ -46,7 +55,7 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  const cls = [anton.variable, caveat.variable, body.variable].join(' ');
+  const cls = [anton.variable, caveat.variable, architects.variable, body.variable].join(' ');
 
   return (
     <html lang="en" className={cls}>

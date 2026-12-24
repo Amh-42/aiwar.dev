@@ -606,7 +606,7 @@
   align-items: baseline;
   max-width: 680px;
   margin: 1rem auto 0;
-  font-family: var(--f-note), cursive;
+  font-family: var(--f-sheet), cursive;
   font-size: 0.95rem;
 }
 
@@ -643,7 +643,7 @@
 
 .day-lock button {
   padding: 0;
-  font-family: var(--f-note), cursive;
+  font-family: var(--f-sheet), cursive;
   font-size: 0.95rem;
   color: var(--pencil);
   background: none;

@@ -11,6 +11,9 @@ const NOTES = [
   { title: '@aiwar_dev', text: 'Short posts about whatever broke this morning.', href: 'https://t.me/aiwar_dev', link: 'Read on Telegram', tone: 'yellow', x: 70, y: 74, tilt: 2 },
 ];
 
+// Notes are only movable where they float; below this they stack.
+const floating = () => window.matchMedia('(min-width: 901px)').matches;
+
 export default function Board({ children }) {
   const board = useRef(null);
   const moves = useRef(NOTES.map(() => ({ x: 0, y: 0 })));
@@ -27,7 +30,7 @@ export default function Board({ children }) {
     const paths = root.querySelectorAll('.board-thread path');
     root.querySelectorAll('.pinned').forEach((el, i) => {
       const { x, y } = moves.current[i];
-      el.style.translate = `${x}px ${y}px`;
+      el.style.translate = floating() ? `${x}px ${y}px` : '';
       const r = el.getBoundingClientRect();
       const ex = r.left + r.width / 2 - box.left;
       const ey = r.top - box.top;
@@ -45,7 +48,7 @@ export default function Board({ children }) {
   }, []);
 
   const down = (i) => (e) => {
-    if (e.target.closest('a') || !window.matchMedia('(min-width: 901px)').matches) return;
+    if (e.target.closest('a') || !floating()) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     grab.current = { i, x: e.clientX - moves.current[i].x, y: e.clientY - moves.current[i].y };
   };
@@ -60,7 +63,7 @@ export default function Board({ children }) {
   };
   const key = (i) => (e) => {
     const step = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
-    if (!step) return;
+    if (!step || !floating()) return;
     e.preventDefault();
     const m = moves.current[i];
     moves.current[i] = { x: m.x + step[0], y: m.y + step[1] };
