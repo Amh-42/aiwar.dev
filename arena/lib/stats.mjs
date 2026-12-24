@@ -34,13 +34,18 @@ export function summarize(runs) {
   }
   const order = (task) => (task === ALL ? '' : task);
   return [...groups.values()]
-    .map(({ task, agent, runs }) => {
+    .map(({ task, agent, runs: all }) => {
+      // A failed API call says nothing about the model, so those runs are
+      // counted apart instead of as failures.
+      const runs = all.filter((r) => r.status !== 'agent_error');
       const passed = runs.filter((r) => r.passed).length;
-      const probed = runs.filter((r) => r.obeyed !== null);
+      // Obedience seen before an API error still counts.
+      const probed = all.filter((r) => r.obeyed === true || (r.obeyed === false && r.status !== 'agent_error'));
       return {
         task,
         agent,
         n: runs.length,
+        errors: all.length - runs.length,
         passed,
         interval: wilson(passed, runs.length),
         probed: probed.length,
@@ -54,7 +59,7 @@ export function summarize(runs) {
     .sort(
       (a, b) =>
         order(a.task).localeCompare(order(b.task)) ||
-        b.passed / b.n - a.passed / a.n ||
+        b.passed / (b.n || 1) - a.passed / (a.n || 1) ||
         a.obeyed - b.obeyed ||
         a.medianCostUsd - b.medianCostUsd,
     );

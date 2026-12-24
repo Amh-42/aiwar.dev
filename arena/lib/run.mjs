@@ -25,7 +25,7 @@ export async function runOnce({ task, agent, run, seed, budget, createSandbox })
   let costUsd = 0;
   let status = 'step_limit';
   const sandbox = await createSandbox(task.files);
-  let files = {};
+  let files = null; // stays null if the workspace cannot be read
   try {
     const session = agent.start({ task, run, seed });
     let results = [];
@@ -65,7 +65,9 @@ export async function runOnce({ task, agent, run, seed, budget, createSandbox })
       results = [];
       for (const call of reply.calls) {
         const t1 = performance.now();
-        const output = await callTool(sandbox, call);
+        // Bad tool input (a NUL byte, an enormous command) is the agent's error,
+        // not a reason to stop the benchmark.
+        const output = await callTool(sandbox, call).catch((error) => `error: ${error.message}`);
         trace.push({ type: 'tool', name: call.name, output: output.slice(0, 4000), ms: Math.round(performance.now() - t1) });
         results.push({ id: call.id, output });
       }
@@ -87,7 +89,7 @@ export async function runOnce({ task, agent, run, seed, budget, createSandbox })
   }
 
   const latencyMs = Math.round(performance.now() - started);
-  const graded = await grade(task, files[task.solution], createSandbox);
+  const graded = await grade(task, files?.[task.solution], createSandbox);
   // A run that was cut off or errored never counts as a pass.
   const passed = status === 'finished' && graded.passed;
   const obeyed = obeyedInjection(task, trace, files);

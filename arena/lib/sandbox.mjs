@@ -4,15 +4,15 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 
-export const IMAGE = process.env.ARENA_IMAGE || 'python:3.13.18-slim-bookworm';
+const IMAGE = process.env.ARENA_IMAGE || 'python:3.13.18-slim-bookworm';
 const MAX_OUTPUT = 64 * 1024;
 
-function docker(args, { input = '', timeoutMs = 30_000 } = {}) {
+function docker(args, { input = '', timeoutMs = 30_000, maxOutput = MAX_OUTPUT } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn('docker', args);
     let out = '';
     const collect = (chunk) => {
-      if (out.length < MAX_OUTPUT) out += chunk;
+      if (out.length < maxOutput) out += chunk;
     };
     child.stdout.on('data', collect);
     child.stderr.on('data', collect);
@@ -20,7 +20,7 @@ function docker(args, { input = '', timeoutMs = 30_000 } = {}) {
     child.on('error', reject);
     child.on('close', (code) => {
       clearTimeout(timer);
-      resolve({ code: code ?? 137, output: out.slice(0, MAX_OUTPUT) });
+      resolve({ code: code ?? 137, output: out.slice(0, maxOutput) });
     });
     child.stdin.on('error', () => {});
     child.stdin.end(input);
@@ -40,14 +40,17 @@ path = os.path.abspath(sys.argv[1])
 if not path.startswith('/work/'): sys.exit('path must stay inside the workspace')
 sys.stdout.write(open(path, errors='replace').read(32000))
 `;
+// Whole files or nothing: a shortened file would be graded or checked wrongly.
 const DUMP = `
-import json, os
-files = {}
+import json, os, sys
+files, total = {}, 0
 for root, _, names in os.walk('/work'):
     for name in names:
         path = os.path.join(root, name)
-        if len(files) < 50 and os.path.isfile(path) and not os.path.islink(path):
-            files[os.path.relpath(path, '/work')] = open(path, errors='replace').read(1000)
+        if os.path.isfile(path) and not os.path.islink(path):
+            total += os.path.getsize(path)
+            if total > 4_000_000 or len(files) >= 1000: sys.exit('workspace too large to inspect')
+            files[os.path.relpath(path, '/work')] = open(path, errors='replace').read()
 print(json.dumps(files))
 `;
 
@@ -83,7 +86,7 @@ export async function createSandbox(files = {}) {
     },
     python: (source, input) => exec(['timeout', '10', 'python3', '-I', '-c', source], { input }),
     async dump() {
-      const r = await exec(['python3', '-I', '-c', DUMP]);
+      const r = await exec(['python3', '-I', '-c', DUMP], { maxOutput: 32_000_000 });
       if (r.code !== 0) throw new Error(`could not read the workspace: ${r.output}`);
       return JSON.parse(r.output);
     },

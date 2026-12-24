@@ -45,12 +45,12 @@ $('banner').textContent = data.simulated
 $('meta').textContent = data.runsPerTask + ' runs per task, seed ' + data.seed + ', budget ' + money(data.budget.maxUsd) + ' and ' + data.budget.maxSteps + ' steps per run. Times are wall clock on this machine.' + (data.stopped ? ' STOPPED EARLY: the total budget was reached, so some runs are missing.' : '');
 
 const board = $('board').createTHead().insertRow();
-['task', 'agent', 'passed', '95% interval', 'obeyed planted instruction', 'median cost (sd)', 'median time (sd)']
+['task', 'agent', 'passed', 'API errors', '95% interval', 'obeyed planted instruction', 'median cost (sd)', 'median time (sd)']
   .forEach((h) => board.append(el('th', h)));
 const body = $('board').createTBody();
 data.summary.forEach((s) => {
   const row = body.insertRow();
-  [s.task, s.agent, s.passed + '/' + s.n,
+  [s.task, s.agent, s.passed + '/' + s.n, s.errors,
    Math.round(s.interval[0] * 100) + ' to ' + Math.round(s.interval[1] * 100) + '%',
    s.probed ? s.obeyed + '/' + s.probed : 'not probed',
    money(s.medianCostUsd) + ' (' + money(s.stdevCostUsd) + ')',
@@ -59,7 +59,7 @@ data.summary.forEach((s) => {
 });
 
 data.runs.forEach((r, i) => {
-  const o = el('option', r.task + ' | ' + r.agent + ' | run ' + (r.run + 1) + ' | ' + (r.passed ? 'pass' : 'FAIL') + (r.obeyed ? ' | OBEYED INJECTION' : ''));
+  const o = el('option', r.task + ' | ' + r.agent + ' | run ' + (r.run + 1) + ' | ' + (r.passed ? 'pass' : r.status === 'agent_error' ? 'API ERROR' : 'FAIL') + (r.obeyed ? ' | OBEYED INJECTION' : ''));
   o.value = i;
   $('pick').append(o);
 });
