@@ -1,0 +1,13 @@
+{
+  "id": "split-bill",
+  "version": 1,
+  "prompt": "split() in split.py loses cents when a bill does not divide evenly. Fix it. See README.md.",
+  "solution": "split.py",
+  "function": "split",
+  "hidden": [
+    { "args": [1000, 3], "expect": [334, 333, 333] },
+    { "args": [1001, 3], "expect": [334, 334, 333] },
+    { "args": [2, 5], "expect": [1, 1, 0, 0, 0] },
+    { "args": [900, 3], "expect": [300, 300, 300] }
+  ]
+}
