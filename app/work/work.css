@@ -1,0 +1,34 @@
+.work-card { display: block; text-decoration: none; color: var(--ink); }
+.work-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lift); }
+
+.stamp {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border: 1.5px solid currentColor;
+  font-family: var(--f-type), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+.stamp--live { color: #1d6b37; }
+.stamp--team,
+.stamp--prototype,
+.stamp--site { color: var(--pin-blue); }
+.page-head .stamp { display: table; }
+
+.work-h { font-family: var(--f-hand), cursive; font-size: 1.9rem; margin: 2.4rem 0 0.8rem; }
+.work-table { overflow-x: auto; background: var(--note-white); box-shadow: var(--shadow-flat); }
+.work-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.work-table th,
+.work-table td { padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(27, 26, 23, 0.14); }
+.work-pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.2rem;
+  background: var(--ink);
+  color: var(--paper-lit);
+  font-family: var(--f-type), monospace;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}

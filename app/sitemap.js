@@ -1,6 +1,7 @@
 import { freshClient } from '../lib/sanity/client';
 import { postSlugsQuery, sentIssuesQuery } from '../lib/queries';
 import { SITE_URL } from '../lib/site';
+import { BUILDS } from '../lib/builds';
 
 export const revalidate = 3600;
 
@@ -21,6 +22,8 @@ export default async function sitemap() {
     { url: `${SITE_URL}/`, lastModified: now, priority: 1 },
     { url: `${SITE_URL}/newsletter`, lastModified: now, priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, priority: 0.8 },
+    { url: `${SITE_URL}/work`, lastModified: now, priority: 0.9 },
+    ...BUILDS.map((b) => ({ url: `${SITE_URL}/work/${b.slug}`, lastModified: now })),
     ...(posts || []).map((slug) => ({ url: `${SITE_URL}/blog/${slug}`, lastModified: now })),
     ...(issues || [])
       .filter((i) => i.slug)

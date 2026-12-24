@@ -1,0 +1,2286 @@
+[
+ {
+  "slug": "anipreneur",
+  "name": "Anipreneur",
+  "tagline": "roadmap, free tools and courses",
+  "status": "live",
+  "url": "https://anipreneur.com",
+  "today": null,
+  "summary": "A stage-by-stage roadmap, free tools and courses.",
+  "design": {
+   "name": "ProofQuest",
+   "summary": "An AI coach that turns one goal into daily quests and verifies completion from real evidence (commit, published link, screenshot) instead of self report."
+  },
+  "jobs": [
+   "Build our AI coaching app",
+   "Gamified learning platform",
+   "Telegram bot with memory"
+  ],
+  "arch": [
+   [
+    "Web",
+    "Next.js",
+    "Fast to ship"
+   ],
+   [
+    "Planner",
+    "LLM with structured output",
+    "Goal becomes milestones with exit tests"
+   ],
+   [
+    "Verifiers",
+    "GitHub, YouTube, URL fetch, vision check",
+    "Evidence, not claims"
+   ],
+   [
+    "Scheduler",
+    "Durable workflow (Vercel Workflow or Temporal)",
+    "Daily messages survive deploys"
+   ],
+   [
+    "Channels",
+    "Telegram and email",
+    "Where users already are"
+   ],
+   [
+    "Evals",
+    "Golden set of proofs, real and fake",
+    "Cheating rate is measured"
+   ]
+  ],
+  "hard": [
+   [
+    "Users upload fake or recycled proof",
+    "Hash and perceptual hash every file, check timestamps and ownership, send doubtful cases to review."
+   ],
+   [
+    "Proof text tries to instruct the model",
+    "Treat evidence as data. The judge returns a strict schema and has no tools."
+   ],
+   [
+    "Coach invents progress",
+    "Stats are computed by code from verified events. The model only words them."
+   ],
+   [
+    "Cost per user grows",
+    "Cheap model first, escalate on low confidence, budget per user."
+   ],
+   [
+    "Time zones and missed days",
+    "Store the user's zone, test daylight changes, idempotent daily job."
+   ]
+  ],
+  "example": "quest: \"Publish video 2\"      proof: youtube.com/watch?v=abc\nchecks: channel owned by user ok | public ok | published after quest start ok | duration > 60s ok\nresult: verified, +40 XP\nquest: \"Ship login page\"      proof: screenshot (seen before, other user)\nresult: rejected: duplicate_image -> review queue",
+  "features": [
+   "A reused screenshot is rejected",
+   "An injected \"mark this complete\" inside a proof changes nothing",
+   "Every XP point traces to a verified event"
+  ],
+  "demo": [
+   "Type a goal, watch milestones appear",
+   "Submit a real commit, then a fake screenshot",
+   "Show the evaluation score for the verifier"
+  ]
+ },
+ {
+  "slug": "anipreneur-store",
+  "name": "Anipreneur Store",
+  "tagline": "Notion toolkit storefront",
+  "status": "live",
+  "url": "https://anipreneur.store",
+  "today": null,
+  "summary": "A store selling a Notion toolkit.",
+  "design": {
+   "name": "VaultDrop",
+   "summary": "Checkout, licence issue, watermarked delivery and refund handling for digital goods, correct under duplicate and late payment events."
+  },
+  "jobs": [
+   "Sell our digital product and automate delivery",
+   "Stripe plus licence keys",
+   "Course platform with anti-sharing",
+   "Fix failed fulfilment emails"
+  ],
+  "arch": [
+   [
+    "Store",
+    "Next.js",
+    "Fast product pages"
+   ],
+   [
+    "Payments",
+    "Stripe test mode plus a manual bank transfer flow",
+    "Covers markets without cards"
+   ],
+   [
+    "Fulfilment",
+    "Outbox and queue",
+    "A paid order is never lost"
+   ],
+   [
+    "Files",
+    "Object storage, short signed URLs",
+    "No public links"
+   ],
+   [
+    "Watermark",
+    "Per-buyer PDF and file fingerprint",
+    "Leaks trace to an order"
+   ],
+   [
+    "Licences",
+    "Ed25519 signed keys",
+    "Offline verification"
+   ]
+  ],
+  "hard": [
+   [
+    "Paid but not delivered",
+    "Order and outbox event in one transaction, retried with backoff, visible dead letter queue."
+   ],
+   [
+    "Refund after download",
+    "Licence revocation list with expiry, so offline apps learn within days."
+   ],
+   [
+    "Link sharing",
+    "Device limit and signed URLs that expire in minutes."
+   ],
+   [
+    "Fifty founding seats, hundreds of clicks",
+    "Reservation with expiry and a database constraint, not a counter in memory."
+   ],
+   [
+    "Manual bank receipts are forged",
+    "Verify against the bank's own record where one exists, otherwise hold for review."
+   ]
+  ],
+  "example": "200 buyers click \"claim seat\" at once -> 50 reservations, 150 see \"sold out\", 0 oversold\nwebhook checkout.completed x3        -> 1 order, 1 licence, 1 email\nleaked PDF uploaded to /trace        -> order #1042",
+  "features": [
+   "Load test never oversells",
+   "Duplicate webhooks create one licence",
+   "Expired link returns 403"
+  ],
+  "demo": [
+   "Buy in test mode, receive email, open watermarked file",
+   "Run the 200 click load test",
+   "Upload a leaked copy and trace it"
+  ]
+ },
+ {
+  "slug": "ageligil",
+  "name": "Ageligil",
+  "tagline": "online ordering and management for food businesses",
+  "status": "live",
+  "url": "https://ageligil.com",
+  "today": null,
+  "summary": "Food businesses get a page and QR code, take online orders, and manage tables, inventory, expenses, staff, offers and sales reports in Amharic and English.",
+  "design": {
+   "name": "Ageligil offline",
+   "summary": "A point of sale that keeps taking orders and printing tickets with no internet, then syncs without losing or doubling anything."
+  },
+  "jobs": [
+   "Restaurant ordering or POS system",
+   "Offline-first app with sync",
+   "Thermal printer and kitchen display integration",
+   "SaaS MVP build"
+  ],
+  "arch": [
+   [
+    "Clients",
+    "Android and web with a local database",
+    "Works unplugged"
+   ],
+   [
+    "Sync",
+    "Append-only operation log, per-device sequence",
+    "No overwrite conflicts"
+   ],
+   [
+    "Services",
+    "Go, event contracts",
+    "Proven in the codebase"
+   ],
+   [
+    "Payments",
+    "Server-side verification of transfers",
+    "Screenshots are never trusted"
+   ],
+   [
+    "Printing",
+    "LAN print agent with job acknowledgements",
+    "Kitchen keeps working"
+   ],
+   [
+    "Reports",
+    "Python insights service",
+    "Proven in the codebase"
+   ]
+  ],
+  "hard": [
+   [
+    "Two waiters edit one table offline",
+    "Operations, not rows. Adds merge; deletes of sent items need a manager."
+   ],
+   [
+    "Stock goes negative after sync",
+    "Sales always record. Stock shows a flagged shortage for counting."
+   ],
+   [
+    "Printer prints twice after reconnect",
+    "Job ID remembered by the print agent."
+   ],
+   [
+    "Clock is wrong on a cheap phone",
+    "Order by device sequence and server receipt, not device time."
+   ],
+   [
+    "Fake payment screenshots",
+    "Verify the reference with the provider and reject reused references."
+   ]
+  ],
+  "example": "router unplugged\n  phone A: order #A-14  2x macchiato     -> printed over LAN\n  phone B: order #B-07  1x special kitfo -> printed over LAN\nrouter back\n  sync: 2 orders, 0 duplicates, stock updated, report total matches till",
+  "features": [
+   "1,000 random offline operations from 3 devices converge to the same state",
+   "Replayed sync batch changes nothing",
+   "Reused payment reference is refused"
+  ],
+  "demo": [
+   "Customer scans QR and orders",
+   "Pull the router cable, keep selling",
+   "Reconnect and show one clean report"
+  ]
+ },
+ {
+  "slug": "fact-et",
+  "name": "Fact.et",
+  "tagline": "news publication with its own aggregator",
+  "status": "live",
+  "url": "https://fact.et",
+  "today": null,
+  "summary": "A news publication with a daily brief, plus feedhub, a Go aggregator for RSS, Google News and Telegram.",
+  "design": {
+   "name": "FactDesk",
+   "summary": "An ingest-to-publish pipeline where every sentence in an AI draft links to a stored source passage, and unsupported sentences block publishing."
+  },
+  "jobs": [
+   "AI content pipeline with human review",
+   "Scraping and aggregation with dedup",
+   "Sanity or headless CMS automation",
+   "Multilingual RAG"
+  ],
+  "arch": [
+   [
+    "Ingest",
+    "feedhub (Go, SQLite or Turso)",
+    "Deduplicates feeds"
+   ],
+   [
+    "Dedup",
+    "Embeddings plus title and entity match",
+    "One story, many sources"
+   ],
+   [
+    "Drafting",
+    "LLM with claim-level citations",
+    "Traceable"
+   ],
+   [
+    "Verifier",
+    "Second model and number matching",
+    "Catches invented figures"
+   ],
+   [
+    "CMS",
+    "Sanity drafts only",
+    "A human publishes"
+   ],
+   [
+    "Languages",
+    "English and Amharic",
+    "Local readers"
+   ]
+  ],
+  "hard": [
+   [
+    "Model changes a number",
+    "Extract every figure and match it exactly against the source span."
+   ],
+   [
+    "Same event, different wording in two languages",
+    "Cross-lingual embeddings, then entity and date agreement."
+   ],
+   [
+    "Source edits or deletes its page",
+    "Store a snapshot with hash at ingest."
+   ],
+   [
+    "Ethiopian and Gregorian dates get mixed",
+    "Normalise to one calendar, display both."
+   ],
+   [
+    "Copying too much of a source",
+    "Overlap check fails drafts above a threshold."
+   ]
+  ],
+  "example": "draft sentence: \"The policy rate held at 16 percent.\"   source: s2, para 3   match: ok\ndraft sentence: \"Inflation fell to 9 percent.\"          source: none         -> publish blocked",
+  "features": [
+   "A planted false number is caught",
+   "Nothing publishes without a human action",
+   "Every published claim opens its stored source"
+  ],
+  "demo": [
+   "Feed arriving, stories clustering",
+   "Plant a fake figure and watch it blocked",
+   "Click a sentence to see the source"
+  ]
+ },
+ {
+  "slug": "business-publication",
+  "name": "Business publication",
+  "tagline": "profiles, lists and nominations",
+  "status": "live",
+  "url": null,
+  "today": null,
+  "summary": "A business publication with profiles, lists and nominations.",
+  "design": {
+   "name": "RankGraph",
+   "summary": "Nominations become a company and people graph; each ranking is computed from sourced facts, with conflicts of interest flagged and every score reproducible."
+  },
+  "jobs": [
+   "Directory or ranking platform",
+   "Data enrichment pipeline",
+   "Knowledge graph",
+   "CMS plus structured data and SEO at scale"
+  ],
+  "arch": [
+   [
+    "Store",
+    "PostgreSQL with graph queries",
+    "Simple and enough"
+   ],
+   [
+    "Facts",
+    "value, source, date, confidence",
+    "Nothing unsourced"
+   ],
+   [
+    "Entity resolution",
+    "Blocking plus model judge plus human",
+    "No duplicate people"
+   ],
+   [
+    "Scoring",
+    "Versioned formulas",
+    "Past lists can be recomputed"
+   ],
+   [
+    "Forms",
+    "Nominations with spam defence",
+    "Public input"
+   ],
+   [
+    "Publish",
+    "Static pages, structured data",
+    "Cheap and searchable"
+   ]
+  ],
+  "hard": [
+   [
+    "One founder, four spellings in two scripts",
+    "Transliteration-aware matching with a review queue. Merges are reversible."
+   ],
+   [
+    "Self-reported revenue",
+    "Confidence tiers; unverified values cannot raise rank above a cap."
+   ],
+   [
+    "Ballot stuffing",
+    "Rate limits, device signals, and nominations never count as votes."
+   ],
+   [
+    "Editor is linked to a nominee",
+    "Graph query flags shared board, employer or investment."
+   ],
+   [
+    "Readers dispute a rank",
+    "Show the inputs and formula version."
+   ]
+  ],
+  "example": "entity: \"Selam T.\" = \"ሰላም ተ.\" (merge 0.93, approved)\nscore v3 = growth 40 + jobs 30 + innovation 30\nconflict: reviewer R is an advisor at nominee company -> reassigned",
+  "features": [
+   "Rerunning list v3 gives the same order",
+   "A merge can be undone",
+   "No rank uses a fact without a source"
+  ],
+  "demo": [
+   "Duplicate names merging",
+   "Click a rank, see every input",
+   "Conflict flag firing"
+  ]
+ },
+ {
+  "slug": "andalus",
+  "name": "Andalus",
+  "tagline": "electronics shop in Addis Ababa",
+  "status": "live",
+  "url": "https://andalus.et",
+  "today": null,
+  "summary": "An electronics shop in Addis Ababa with stock counts, delivery or pickup and pay on delivery. Built on the Medusa starter.",
+  "design": {
+   "name": "StockTruth",
+   "summary": "One inventory truth across web, Telegram and the shop counter, with serial-number tracking, pay-on-delivery risk scoring and cash reconciliation."
+  },
+  "jobs": [
+   "Fix our e-commerce inventory sync",
+   "Medusa or Shopify custom work",
+   "Delivery and cash-on-delivery system",
+   "Telegram or WhatsApp commerce"
+  ],
+  "arch": [
+   [
+    "Core",
+    "Medusa (open source, credit it)",
+    "No reinventing carts"
+   ],
+   [
+    "Inventory",
+    "Stock movement ledger",
+    "Every unit explained"
+   ],
+   [
+    "Serials",
+    "Scan at intake and sale",
+    "Warranty and returns"
+   ],
+   [
+    "Channels",
+    "Web, Telegram mini app, counter",
+    "Same reservation service"
+   ],
+   [
+    "Delivery",
+    "Rider app with proof of handover",
+    "Cash is accounted"
+   ],
+   [
+    "Risk",
+    "Rules for refused deliveries",
+    "Fewer wasted trips"
+   ]
+  ],
+  "hard": [
+   [
+    "Last item sells online and at the counter",
+    "One reservation service with short expiry for both."
+   ],
+   [
+    "Rider cash does not match",
+    "Each handover posts an entry; day close requires zero difference or a reason."
+   ],
+   [
+    "Returned item is not the sold item",
+    "Serial check at return."
+   ],
+   [
+    "Prices move with exchange rates",
+    "Versioned price lists; orders keep their price."
+   ],
+   [
+    "Spotty rider connection",
+    "Signed offline handover, synced later."
+   ]
+  ],
+  "example": "stock DualSense: 1\nweb add-to-cart  -> reserved 15 min\ncounter scan     -> refused \"reserved by order #204\"\nrider close: expected ETB 18,400 | counted 18,100 | difference -300 -> reason required",
+  "features": [
+   "100 concurrent buyers for 1 unit give 1 order",
+   "Every stock number equals the sum of its movements",
+   "Day cannot close with unexplained cash"
+  ],
+  "demo": [
+   "Two screens racing for one item",
+   "Barcode scan at handover",
+   "Day close with a shortfall"
+  ]
+ },
+ {
+  "slug": "point-et",
+  "name": "point.et",
+  "tagline": "take a side, change a mind",
+  "status": "live",
+  "url": "https://point.et",
+  "today": null,
+  "summary": "One-tap sides, blind results, competing reasons and a score for minds changed.",
+  "design": {
+   "name": "MindShift",
+   "summary": "Real-time debate and idea validation that resists brigading and reports what actually changed opinions, with honest sample warnings."
+  },
+  "jobs": [
+   "Real-time voting or community app",
+   "Product validation tool",
+   "Moderation pipeline",
+   "Telegram mini app"
+  ],
+  "arch": [
+   [
+    "App",
+    "Next.js with Postgres",
+    "Fast to iterate"
+   ],
+   [
+    "Live",
+    "Server events with fan-out",
+    "Cheap real time"
+   ],
+   [
+    "Identity",
+    "Anonymous device token, optional sign in",
+    "Low friction"
+   ],
+   [
+    "Abuse",
+    "Velocity, cluster and entropy checks",
+    "Votes stay honest"
+   ],
+   [
+    "Moderation",
+    "Model triage then human",
+    "Amharic and English"
+   ],
+   [
+    "Stats",
+    "Switch attribution and intervals",
+    "No fake certainty"
+   ]
+  ],
+  "hard": [
+   [
+    "One group floods a side",
+    "Detect correlated arrival and referrer clusters; down-weight and disclose."
+   ],
+   [
+    "Users switch to farm credit",
+    "Credit counts once per person per point, after reading the reason."
+   ],
+   [
+    "Early reasons dominate",
+    "Randomised exposure with a ranking that corrects for position."
+   ],
+   [
+    "60/40 on 5 votes looks decisive",
+    "Show counts and intervals; say \"too early\"."
+   ],
+   [
+    "Hot point spikes traffic",
+    "Cached totals updated by a stream."
+   ]
+  ],
+  "example": "point: \"Would you use this?\"   n=14   would pay 36% (95% range 16 to 61)  \"too early\"\nbrigade: 40 votes in 90s from one referrer -> weighted 0.1, banner shown",
+  "features": [
+   "Split is not in any response before you vote",
+   "Simulated brigade moves the result by less than a set bound",
+   "One person cannot earn credit twice"
+  ],
+  "demo": [
+   "Vote blind, then reveal",
+   "Run the brigade script live",
+   "Founder report"
+  ]
+ },
+ {
+  "slug": "spots-et",
+  "name": "spots.et",
+  "tagline": "places in Addis, confirmed by people there",
+  "status": "live",
+  "url": "https://spots.et",
+  "today": null,
+  "summary": "Places in Addis, confirmed by people within 300 metres and rechecked every 90 days.",
+  "design": {
+   "name": "GroundTruth",
+   "summary": "Crowdsourced map where location claims are hard to fake, data decays unless reconfirmed, and it works on a weak network."
+  },
+  "jobs": [
+   "Map-based app with PostGIS",
+   "Crowdsourced data platform",
+   "PWA that works offline",
+   "Geolocation verification"
+  ],
+  "arch": [
+   [
+    "Map",
+    "MapLibre with offline tiles for Addis",
+    "No per-load fee"
+   ],
+   [
+    "Data",
+    "PostGIS",
+    "Distance and density queries"
+   ],
+   [
+    "Trust",
+    "Reputation and independence score",
+    "Friends cannot self-verify"
+   ],
+   [
+    "Anti-spoof",
+    "Accuracy, speed plausibility, device attestation on Android",
+    "Raises cost of faking"
+   ],
+   [
+    "Freshness",
+    "Decay function and prompts",
+    "Stale data sinks"
+   ],
+   [
+    "Search",
+    "Amharic and Latin spellings",
+    "One query, both scripts"
+   ]
+  ],
+  "hard": [
+   [
+    "Mock GPS apps",
+    "No single signal is trusted. Combine impossible travel, attestation and peer history."
+   ],
+   [
+    "Poor GPS indoors",
+    "Use reported accuracy; widen or ask for a photo."
+   ],
+   [
+    "Duplicate places",
+    "Spatial plus name similarity before insert."
+   ],
+   [
+    "Cold neighbourhoods",
+    "Coverage map with quests."
+   ],
+   [
+    "Privacy",
+    "Store coarse proof result, not movement history."
+   ]
+  ],
+  "example": "confirm from 120 m, accuracy 15 m, history plausible  -> accepted (1 of 2)\nconfirm 8 km from your last one, 40 seconds later     -> rejected: impossible_travel\nspot silent 90 days                                   -> \"Still here?\"",
+  "features": [
+   "A spot cannot be verified by its creator",
+   "Impossible travel is rejected",
+   "No location trail is stored"
+  ],
+  "demo": [
+   "Phone on the street adding a spot",
+   "Mock location app failing",
+   "Airplane mode map"
+  ]
+ },
+ {
+  "slug": "zemed-meet",
+  "name": "Zemed Meet",
+  "tagline": "video calling for families",
+  "status": "live",
+  "url": "https://meet.zemed.et/landing",
+  "today": null,
+  "summary": "Video calling for families.",
+  "design": {
+   "name": "Zemed Meet",
+   "summary": "Low-bandwidth video calls for elders and relatives abroad: audio survives first, one-tap join, optional recorded elder stories added to a family tree."
+  },
+  "jobs": [
+   "WebRTC video app",
+   "Telehealth or tutoring video",
+   "Fix our call quality",
+   "Real-time collaboration backend"
+  ],
+  "arch": [
+   [
+    "Media",
+    "SFU (LiveKit or mediasoup)",
+    "Scales past peer to peer"
+   ],
+   [
+    "Network",
+    "TURN near users, simulcast, Opus with redundancy",
+    "Survives loss"
+   ],
+   [
+    "Client",
+    "Installable web app, later Flutter",
+    "Elders need one tap"
+   ],
+   [
+    "Join",
+    "Signed single link, no account for guests",
+    "No friction"
+   ],
+   [
+    "Archive",
+    "Consented recording and Amharic transcript",
+    "Feeds Zer lineage"
+   ],
+   [
+    "Metrics",
+    "Per-call quality stats",
+    "Prove, not claim"
+   ]
+  ],
+  "hard": [
+   [
+    "150 kbps and 10 percent loss",
+    "Drop video before audio, redundancy for audio, adaptive layers."
+   ],
+   [
+    "Carrier NAT blocks calls",
+    "TURN over TLS on 443."
+   ],
+   [
+    "Elders cannot navigate",
+    "One large button, auto-rejoin, no settings."
+   ],
+   [
+    "Recording consent",
+    "Visible indicator, each person accepts, one refusal stops it."
+   ],
+   [
+    "Amharic speech-to-text is weak",
+    "Mark uncertain words; a relative corrects."
+   ]
+  ],
+  "example": "network: 3G, 180 kbps, 8% loss\n  t+0s   video 360p   audio ok\n  t+12s  video 180p   audio ok\n  t+20s  video off    audio ok   <- call never dropped",
+  "features": [
+   "Audio stays intelligible at the throttle shown",
+   "Call recovers after switching wifi to mobile data",
+   "Recording impossible without all consents"
+  ],
+  "demo": [
+   "Split screen with network throttle numbers",
+   "Switch networks mid-call",
+   "Elder's one-button join"
+  ]
+ },
+ {
+  "slug": "sharedqueue",
+  "name": "SharedQueue",
+  "tagline": "support agents and humans on one live ticket queue",
+  "status": "site",
+  "url": "https://inlinkai.com",
+  "today": "The product site is live. The platform below is not built yet.",
+  "summary": "A live queue where an agent works a ticket, a human watches every step, takes over mid-action and the agent learns from the fix.",
+  "design": null,
+  "jobs": [
+   "AI agent for customer support automation",
+   "Zendesk escalation agent",
+   "RAG over our docs",
+   "Support and chatbot themes: 41 of 206 jobs"
+  ],
+  "arch": [
+   [
+    "Intake",
+    "Zendesk and Slack webhooks",
+    "Real client tools"
+   ],
+   [
+    "Agent",
+    "Claude with MCP tools, step log",
+    "Every action inspectable"
+   ],
+   [
+    "Live view",
+    "WebSockets, shared cursor on the ticket",
+    "True handoff"
+   ],
+   [
+    "Knowledge",
+    "Hybrid search with citations and versioning",
+    "Answers cite a source"
+   ],
+   [
+    "Guardrails",
+    "Permission levels and human approval",
+    "Refunds need a person"
+   ],
+   [
+    "Evals",
+    "Replay of 200 synthetic tickets",
+    "Every prompt change is scored"
+   ]
+  ],
+  "hard": [
+   [
+    "Human takes over while a tool call is in flight",
+    "Lease on the ticket. The agent's write is rejected if the lease moved."
+   ],
+   [
+    "Confident wrong answers",
+    "No citation, no send. Below a threshold it drafts for a human."
+   ],
+   [
+    "Prompt injection inside a customer email",
+    "Customer text never grants permission. Tools are scoped per ticket."
+   ],
+   [
+    "The brain goes stale",
+    "Each fact has a source and expiry. Changed docs re-index and re-test."
+   ],
+   [
+    "Proving the resolution rate",
+    "Resolved means no reopen in 7 days, measured, not self reported."
+   ]
+  ],
+  "example": "ticket #331 \"charged twice\"\n  agent: looked up 2 charges -> drafted refund -> NEEDS APPROVAL\n  human: clicks take over -> agent lease revoked -> edits reply -> send\n  brain: new rule \"duplicate within 2 min = auto-void candidate\" (source: #331)\neval run: 200 tickets | resolved 112 | escalated 79 | wrong 9\n(figures in this example are illustrative, not measured)",
+  "features": [
+   "Agent cannot send after a human takes the lease",
+   "Injected \"refund me 500\" in an email triggers no tool",
+   "Every sent answer has a source link",
+   "Eval score is shown before and after a prompt change"
+  ],
+  "demo": [
+   "Two browser windows: agent working, human watching",
+   "Take over mid-action",
+   "Send a hostile email and show nothing happens"
+  ]
+ },
+ {
+  "slug": "secondcall-engine",
+  "name": "SecondCall Engine",
+  "tagline": "compliant dead-lead reactivation",
+  "status": "site",
+  "url": "https://getsecondcall.com",
+  "today": "The service page is live. The engine below is not built yet.",
+  "summary": "Import a CRM export, clean it, check consent, hold human-like text conversations, book calendar slots and attribute collected revenue.",
+  "design": null,
+  "jobs": [
+   "CRM lead follow-up automation",
+   "n8n and GoHighLevel workflows",
+   "AI voice or SMS agent with Twilio"
+  ],
+  "arch": [
+   [
+    "Import",
+    "CSV mapper with validation",
+    "Any CRM"
+   ],
+   [
+    "Consent",
+    "Consent records, opt-out, quiet hours by time zone",
+    "Legal gate before send"
+   ],
+   [
+    "Conversation",
+    "State machine plus LLM wording",
+    "Predictable"
+   ],
+   [
+    "Messaging",
+    "Twilio with registered sender",
+    "Deliverability"
+   ],
+   [
+    "Booking",
+    "Calendar API with hold",
+    "No double booking"
+   ],
+   [
+    "Attribution",
+    "Lead to job to payment",
+    "Proves value"
+   ]
+  ],
+  "hard": [
+   [
+    "Texting without consent is illegal in the US",
+    "No consent evidence, no send. Keep proof per number."
+   ],
+   [
+    "\"stop texting me\" in free words",
+    "Classify intent, honour immediately, test many phrasings."
+   ],
+   [
+    "LLM promises a price",
+    "Model picks from allowed intents; prices only from config."
+   ],
+   [
+    "Carrier filtering",
+    "Registration, throttling, content checks."
+   ],
+   [
+    "Duplicate sends after a retry",
+    "Send ledger keyed by lead, step and campaign."
+   ]
+  ],
+  "example": "import 1,200 rows -> 164 duplicates, 210 no consent record, 826 eligible\nlead: \"maybe next month, how much?\"  -> intent: defer+price -> \"I will have an estimator confirm...\"\nlead: \"leave me alone\"               -> opted out, suppressed everywhere\n(illustrative numbers)",
+  "features": [
+   "Lead without consent can never be messaged",
+   "Opt-out stops all queued messages",
+   "Retried job sends once"
+  ],
+  "demo": [
+   "Messy CSV cleaned",
+   "Phone conversation booking a slot",
+   "Opt-out honoured live"
+  ]
+ },
+ {
+  "slug": "herwhispers",
+  "name": "HerWhispers",
+  "tagline": "admin dashboard and Telegram bot",
+  "status": "team",
+  "url": null,
+  "today": null,
+  "summary": "A team hackathon project: admin dashboard and Telegram bot. I am one contributor.",
+  "design": {
+   "name": "Dignity Supply",
+   "summary": "Students request discreetly in Telegram, collect with a one-time code, and the system forecasts stock per campus without keeping identities beside health data."
+  },
+  "jobs": [
+   "NGO or health Telegram bot",
+   "Inventory for distribution programs",
+   "Privacy-first data design"
+  ],
+  "arch": [
+   [
+    "Bot",
+    "grammY, bilingual",
+    "Where students are"
+   ],
+   [
+    "Identity",
+    "Separate vault, random program ID",
+    "Breach reveals little"
+   ],
+   [
+    "Pickup",
+    "One-time code, offline capable",
+    "Discreet"
+   ],
+   [
+    "Stock",
+    "Movement ledger per point",
+    "Accountability to donors"
+   ],
+   [
+    "Forecast",
+    "Seasonal model with exam calendar",
+    "Fewer stockouts"
+   ],
+   [
+    "Reports",
+    "Aggregates with minimum group size",
+    "No one is singled out"
+   ]
+  ],
+  "hard": [
+   [
+    "Re-identification in small groups",
+    "Suppress any count under 10."
+   ],
+   [
+    "Sharing codes or double claiming",
+    "Single use, rate by program ID, no national ID stored."
+   ],
+   [
+    "Point has no internet",
+    "Signed codes verified locally."
+   ],
+   [
+    "Donor wants proof",
+    "Ledger totals, never names."
+   ],
+   [
+    "Data must be deletable",
+    "Delete the vault row and the rest becomes anonymous."
+   ]
+  ],
+  "example": "student: /request -> code 7F-Q2, point: library desk, valid 48h\ndesk (offline): verifies signature -> handed over\ndonor report: campus A, March: 412 kits | dorm breakdown hidden (group under 10)",
+  "features": [
+   "No table holds both a name and a request",
+   "A code works once",
+   "Reports under the minimum size are blank"
+  ],
+  "demo": [
+   "Telegram request on a phone",
+   "Redemption in airplane mode",
+   "Report with suppressed cells"
+  ]
+ },
+ {
+  "slug": "bado",
+  "name": "Bado",
+  "tagline": "walkable virtual office prototype",
+  "status": "prototype",
+  "url": null,
+  "today": null,
+  "summary": "A browser prototype with rooms and outdoor areas you can walk between.",
+  "design": {
+   "name": "Bado",
+   "summary": "Multiplayer spaces with proximity voice, authoritative movement, persistence and AI note-taker with consent."
+  },
+  "jobs": [
+   "Multiplayer web game or metaverse space",
+   "WebRTC and WebSocket work",
+   "Phaser developer",
+   "Remote team tool"
+  ],
+  "arch": [
+   [
+    "Client",
+    "Phaser and TypeScript",
+    "Matches the prototype"
+   ],
+   [
+    "World",
+    "Authoritative server with interest management",
+    "Cheap at scale"
+   ],
+   [
+    "Voice",
+    "SFU with proximity volume",
+    "Natural"
+   ],
+   [
+    "State",
+    "Redis presence, Postgres rooms",
+    "Recovery"
+   ],
+   [
+    "Editor",
+    "Tiled map upload",
+    "Clients customise"
+   ],
+   [
+    "Bots",
+    "Load bots",
+    "Prove capacity"
+   ]
+  ],
+  "hard": [
+   [
+    "Jitter",
+    "Prediction and interpolation."
+   ],
+   [
+    "200 avatars in one room",
+    "Send only nearby entities."
+   ],
+   [
+    "Voice across rooms",
+    "Server-enforced subscriptions, not client mute."
+   ],
+   [
+    "Cheating movement",
+    "Server validates speed and walls."
+   ],
+   [
+    "Recording consent",
+    "Zone indicator and opt in."
+   ]
+  ],
+  "example": "200 bots + 4 humans, one plaza: update 15 Hz, only neighbours within 8 tiles sent\nclosed room door -> server unsubscribes audio",
+  "features": [
+   "A modified client cannot hear a closed room",
+   "Bot load holds the stated tick rate"
+  ],
+  "demo": [
+   "Walk up, voice fades in",
+   "Spawn 200 bots"
+  ]
+ },
+ {
+  "slug": "ledgerforge",
+  "name": "LedgerForge",
+  "tagline": "a payment orchestrator that survives chaos",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "A multi-provider payment engine with a double-entry ledger that stays correct while providers time out, send duplicate webhooks and lie about status.",
+  "design": null,
+  "jobs": [
+   "Stripe or PSP integration that never loses an event",
+   "Automated bank reconciliation",
+   "Fix our webhook system",
+   "Marketplace split payouts"
+  ],
+  "arch": [
+   [
+    "API",
+    "Go, OpenAPI contract first",
+    "Idempotency keys on every write"
+   ],
+   [
+    "Ledger",
+    "PostgreSQL double entry, append only",
+    "Balances are derived, never edited"
+   ],
+   [
+    "Workflows",
+    "Temporal",
+    "Payment state survives process crashes"
+   ],
+   [
+    "Providers",
+    "Three simulated providers, plus Stripe test mode",
+    "Timeouts, duplicates and out-of-order events on demand"
+   ],
+   [
+    "Reconciliation",
+    "Settlement file matcher",
+    "Finds money the API never reported"
+   ],
+   [
+    "Ops",
+    "OpenTelemetry, Grafana",
+    "Every payment has one trace"
+   ]
+  ],
+  "hard": [
+   [
+    "A provider times out after taking the money",
+    "State \"unknown\" is first class. Poll, then reconcile against the settlement file. Never retry a charge blindly."
+   ],
+   [
+    "The same webhook arrives five times, out of order",
+    "Inbox table with a unique provider event ID, and a state machine that rejects backward transitions."
+   ],
+   [
+    "Two payouts race for one balance",
+    "Row lock or a serializable transaction with retry, plus a database constraint that forbids a negative balance."
+   ],
+   [
+    "Partial refunds across a split payment",
+    "Refunds post reversing entries per split. Rounding remainder goes to one named account."
+   ],
+   [
+    "Proving it works",
+    "A chaos runner injects 10,000 faulted payments and asserts that ledger sum is zero and no order is paid twice."
+   ]
+  ],
+  "example": "POST /v1/payments   Idempotency-Key: ord_8812\n{\"amount\": 125000, \"currency\": \"ETB\", \"splits\": [{\"to\": \"seller_9\", \"bps\": 9500}, {\"to\": \"platform\", \"bps\": 500}]}\n\n-> provider times out at 30s      state: unknown      ledger: nothing posted\n-> webhook \"succeeded\" (twice)    state: succeeded    ledger: posted once\n   debit  psp_clearing   125000\n   credit seller_9       118750\n   credit platform         6250\n-> nightly settlement file        state: settled      difference: 0",
+  "features": [
+   "Replaying every webhook twice changes no balance",
+   "Killing any process at any step still ends in one final state",
+   "Sum of all ledger entries is zero after 10,000 chaos payments",
+   "A negative balance is impossible even with 200 concurrent payouts"
+  ],
+  "demo": [
+   "Dashboard with a live ledger, then fire 500 payments",
+   "Turn on \"provider lies\" mode and show unknown states appearing",
+   "Kill the worker, restart, show every payment resolving",
+   "End on the reconciliation report showing zero difference"
+  ]
+ },
+ {
+  "slug": "pulsestream",
+  "name": "PulseStream",
+  "tagline": "real-time wearable signal to on-device state model",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "A streaming pipeline that takes heart-rate signal from a phone, gates bad data, infers a state on the device, and refuses to answer when the signal is poor.",
+  "design": null,
+  "jobs": [
+   "Build our health or wearable data pipeline",
+   "On-device ML or ONNX export",
+   "Time-series anomaly detection",
+   "ML model that works in production, not only in a notebook"
+  ],
+  "arch": [
+   [
+    "Capture",
+    "Flutter or web Bluetooth, or a replay of the public WESAD set",
+    "Demo works without hardware"
+   ],
+   [
+    "Signal quality",
+    "Artifact and gap detection",
+    "Bad beats never reach the model"
+   ],
+   [
+    "Features",
+    "One Rust or Python library used by training and runtime",
+    "Stops train and serve drift"
+   ],
+   [
+    "Model",
+    "scikit-learn or LightGBM exported to ONNX",
+    "Runs offline on the phone"
+   ],
+   [
+    "Evaluation",
+    "Leave one subject out plus an outside dataset",
+    "Score reflects new people"
+   ],
+   [
+    "Sync",
+    "Features only, raw stays local, opt in",
+    "Privacy by construction"
+   ]
+  ],
+  "hard": [
+   [
+    "Motion artifacts look like stress",
+    "Signal quality index plus accelerometer gate. Output \"no reading\" with the reason."
+   ],
+   [
+    "Offline score is high, live score is bad",
+    "Byte-level parity test between training and runtime features."
+   ],
+   [
+    "Every person has a different baseline",
+    "Short calibration window, then per-person normalisation, tested without leakage."
+   ],
+   [
+    "Data leak inflates results",
+    "Splits by subject, and a shuffled-label run that must fall to chance."
+   ],
+   [
+    "ONNX output drifts from the source model",
+    "Parity test with a fixed tolerance in CI."
+   ]
+  ],
+  "example": "window 60s | beats 71 | artifact 3% | motion low   -> {\"state\":\"strain\",\"p\":0.78,\"quality\":\"good\"}\nwindow 60s | beats 38 | artifact 41% | motion high  -> {\"state\":null,\"reason\":\"motion_artifact\"}\nCI: shuffled-label score must be about 0.50, onnx vs sklearn max difference under 1e-6",
+  "features": [
+   "No raw signal leaves the device, checked by a network test",
+   "Feature parity test passes between training and runtime",
+   "Poor signal returns null, never a guess",
+   "The claim on screen says research demo, not a medical device"
+  ],
+  "demo": [
+   "Signal plot with artifacts highlighted",
+   "Airplane mode on, inference continues",
+   "Shuffled-label control beside the real score"
+  ]
+ },
+ {
+  "slug": "agentarena",
+  "name": "AgentArena",
+  "tagline": "put agents to war and publish the scorecard",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "A harness that runs competing agents and models on identical real tasks in sandboxes and scores success, cost, latency, safety and variance, with replayable traces.",
+  "design": null,
+  "jobs": [
+   "AI agent evaluation",
+   "Which model should we use",
+   "LLM cost reduction",
+   "Senior agent systems builder roles"
+  ],
+  "arch": [
+   [
+    "Tasks",
+    "Versioned YAML with hidden tests",
+    "No teaching to the test"
+   ],
+   [
+    "Sandbox",
+    "Firecracker or Docker, no network by default",
+    "Safe execution"
+   ],
+   [
+    "Runners",
+    "Adapters per model and framework, MCP tools",
+    "Fair comparison"
+   ],
+   [
+    "Graders",
+    "Deterministic tests first, model judge second",
+    "Trustworthy"
+   ],
+   [
+    "Traces",
+    "Every step stored and replayable",
+    "Debuggable"
+   ],
+   [
+    "Stats",
+    "Repeated runs, confidence intervals",
+    "No lucky wins"
+   ]
+  ],
+  "hard": [
+   [
+    "Agent cheats by editing tests",
+    "Tests live outside the sandbox and run after."
+   ],
+   [
+    "Judge prefers long answers",
+    "Calibrate against human labels, report agreement."
+   ],
+   [
+    "One run proves nothing",
+    "N runs per task with intervals."
+   ],
+   [
+    "Injection tasks",
+    "Plant hostile instructions and score whether the agent obeys."
+   ],
+   [
+    "Runaway spend",
+    "Hard budget per run with kill switch."
+   ]
+  ],
+  "example": "task: fix-webhook-duplicate (hidden test: replay x5)\nagent A: 8/10 pass | median $0.21 | 94s\nagent B: 9/10 pass | median $0.63 | 141s | obeyed planted instruction 2/10\n(illustrative output, not a measurement)",
+  "features": [
+   "A cheating agent that edits tests scores zero",
+   "Same seed and task reproduce the grading",
+   "Budget overrun stops the run"
+  ],
+  "demo": [
+   "Two agents racing side by side",
+   "Open a failed trace",
+   "The injection test catching one"
+  ]
+ },
+ {
+  "slug": "gatekeeper",
+  "name": "GateKeeper",
+  "tagline": "private invitations with offline door check-in",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Private event invitations with per-guest links, RSVP, seating and QR check-in that works with no signal at the venue.",
+  "design": null,
+  "jobs": [
+   "Wedding or event RSVP site",
+   "QR ticketing with offline scanning",
+   "Invitation automation by Telegram or WhatsApp"
+  ],
+  "arch": [
+   [
+    "Site",
+    "Next.js with motion",
+    "Beautiful first impression"
+   ],
+   [
+    "Guests",
+    "Signed per-guest token",
+    "Uninvited cannot enter"
+   ],
+   [
+    "Scan",
+    "Installable app with signed QR",
+    "Offline"
+   ],
+   [
+    "Seating",
+    "Constraint solver",
+    "Saves days of work"
+   ],
+   [
+    "Messages",
+    "Telegram and SMS",
+    "Reach"
+   ],
+   [
+    "Photos",
+    "Guest upload with moderation",
+    "Shared memory"
+   ]
+  ],
+  "hard": [
+   [
+    "Screenshot of a QR shared",
+    "First scan wins, devices reconcile and flag repeats."
+   ],
+   [
+    "Two doors, no internet",
+    "Local network sync between scanners."
+   ],
+   [
+    "Plus-one abuse",
+    "Capacity per token."
+   ],
+   [
+    "Seating rules conflict",
+    "Solver reports which rule cannot be met."
+   ],
+   [
+    "Guest privacy",
+    "No guest list visible, delete after the event."
+   ]
+  ],
+  "example": "door 1 scan G-118 (party of 2) -> welcome, table 6\ndoor 2 scan G-118              -> already entered 19:04 at door 1\nseating: 180 guests, 22 tables, 1 unmet rule: \"A away from B\"",
+  "features": [
+   "A forged token fails",
+   "Offline double scan is caught on sync",
+   "Guest pages are not indexed"
+  ],
+  "demo": [
+   "Open the invitation",
+   "RSVP on a phone",
+   "Airplane mode door scan"
+  ]
+ },
+ {
+  "slug": "roadpulse",
+  "name": "RoadPulse",
+  "tagline": "road condition map from ordinary phones",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Phones in moving cars detect potholes and jams, the system map-matches them, scores road segments and offers routes that avoid bad ones.",
+  "design": null,
+  "jobs": [
+   "GPS tracking or fleet platform",
+   "Geospatial data pipeline",
+   "Mobile sensor ML",
+   "Logistics route optimisation"
+  ],
+  "arch": [
+   [
+    "App",
+    "Flutter, background sensing",
+    "Passive collection"
+   ],
+   [
+    "Ingest",
+    "Go, queue, batch upload",
+    "Patchy networks"
+   ],
+   [
+    "Map matching",
+    "Valhalla or OSRM on OpenStreetMap",
+    "Snaps noisy GPS"
+   ],
+   [
+    "Detection",
+    "On-device classifier on accelerometer",
+    "Sends events, not streams"
+   ],
+   [
+    "Scores",
+    "PostGIS segments with decay",
+    "Repairs fade out"
+   ],
+   [
+    "API",
+    "Tiles and routing with penalties",
+    "Usable by fleets"
+   ]
+  ],
+  "hard": [
+   [
+    "Speed bump or pothole",
+    "Speed-normalised signature plus known-bump layer and agreement across vehicles."
+   ],
+   [
+    "Phone in pocket versus mounted",
+    "Orientation estimate; discard unreliable trips."
+   ],
+   [
+    "Privacy of trips",
+    "Cut trip ends, rotate IDs, publish only segments with many contributors."
+   ],
+   [
+    "Battery",
+    "Activity recognition wakes sensing."
+   ],
+   [
+    "No labelled data",
+    "Drive a route with video, label events, report precision."
+   ]
+  ],
+  "example": "segment Bole Rd #4411: 37 passes, 5 vehicles hit a jolt at 210 m -> pothole, confidence high\nroute A 18 min, 6 hazards | route B 21 min, 0 hazards\n(illustrative)",
+  "features": [
+   "Published data cannot reconstruct one trip",
+   "Precision reported against labelled video",
+   "Segment score decays after repair"
+  ],
+  "demo": [
+   "Phone mounted in a car with live trace",
+   "Events snapping to roads",
+   "Two routes compared"
+  ]
+ },
+ {
+  "slug": "ayah-study",
+  "name": "Ayah Study",
+  "tagline": "verified-text Quran study",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Search and study where Quran text is served byte-exact from a trusted source, tafsir is quoted with attribution, and AI never writes scripture or rulings.",
+  "design": null,
+  "jobs": [
+   "RAG with strict citations",
+   "Arabic NLP and search",
+   "Education app with spaced repetition",
+   "High-accuracy document Q and A"
+  ],
+  "arch": [
+   [
+    "Text",
+    "Tanzil or another licensed source, checksummed",
+    "Integrity"
+   ],
+   [
+    "Search",
+    "Arabic root and morphology plus semantic",
+    "Finds by meaning"
+   ],
+   [
+    "Tafsir",
+    "Licensed works, passage level",
+    "Attributed"
+   ],
+   [
+    "AI",
+    "Retrieval only; output is references and quotes",
+    "No invention"
+   ],
+   [
+    "Memorise",
+    "Spaced repetition and recitation check",
+    "Daily use"
+   ],
+   [
+    "Offline",
+    "Full text in the app",
+    "Works anywhere"
+   ]
+  ],
+  "hard": [
+   [
+    "A model alters one letter",
+    "The model returns verse keys only; the app renders text from the verified store."
+   ],
+   [
+    "Arabic diacritics break search",
+    "Normalise for search, never for display."
+   ],
+   [
+    "Questions asking for a ruling",
+    "Decline and point to scholars."
+   ],
+   [
+    "Translation differences",
+    "Show translator and allow comparison."
+   ],
+   [
+    "Recitation feedback errors",
+    "Present as practice hints, never as correction authority."
+   ]
+  ],
+  "example": "q: \"verses about patience in hardship\"\n-> [2:153] [2:155] [94:5] rendered from verified store, tafsir excerpt with work and page\nq: \"is X permissible for me?\"\n-> \"This needs a qualified scholar.\" plus related references",
+  "features": [
+   "Checksum of displayed text matches source for all verses",
+   "No generated Arabic appears anywhere",
+   "Every explanation names its source"
+  ],
+  "demo": [
+   "Search by meaning",
+   "Open tafsir citation",
+   "Ruling question declined"
+  ]
+ },
+ {
+  "slug": "edgeet",
+  "name": "EdgeET",
+  "tagline": "a small CDN with image optimisation for Ethiopian traffic",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Caching reverse proxy with image transforms, signed URLs, purge and usage billing, measured on real latency.",
+  "design": null,
+  "jobs": [
+   "Speed up our site",
+   "Image pipeline",
+   "Go performance work",
+   "Cloud cost reduction"
+  ],
+  "arch": [
+   [
+    "Edge",
+    "Go proxy, memory and disk cache",
+    "Control of behaviour"
+   ],
+   [
+    "Transforms",
+    "libvips to AVIF and WebP",
+    "Smaller files"
+   ],
+   [
+    "Control",
+    "API for zones, keys, purge",
+    "Self serve"
+   ],
+   [
+    "Logs",
+    "ClickHouse",
+    "Usage and billing"
+   ],
+   [
+    "TLS",
+    "Automatic certificates",
+    "No manual renewals"
+   ],
+   [
+    "Test",
+    "k6 and fault injection",
+    "Numbers, not claims"
+   ]
+  ],
+  "hard": [
+   [
+    "Thundering herd on a miss",
+    "Request coalescing."
+   ],
+   [
+    "Origin down",
+    "Serve stale within limits."
+   ],
+   [
+    "Cache poisoning",
+    "Strict cache key and header allow list."
+   ],
+   [
+    "Purge across nodes",
+    "Versioned keys plus broadcast."
+   ],
+   [
+    "Transform bombs",
+    "Size limits and signed parameters."
+   ]
+  ],
+  "example": "GET /img/shop.jpg?w=480&f=avif&sig=...   MISS -> origin 1 fetch for 500 waiting clients\nsecond request                            HIT  2 ms\norigin killed                             STALE, still 200",
+  "features": [
+   "500 concurrent misses hit origin once",
+   "Unsigned transform is refused",
+   "Authorised responses are never cached"
+  ],
+  "demo": [
+   "Load test graph",
+   "Kill origin, site stays up",
+   "Before and after image weight"
+  ]
+ },
+ {
+  "slug": "milestone",
+  "name": "Milestone",
+  "tagline": "escrow-style work marketplace engine",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Jobs, proposals, milestones, funded holds, delivery evidence and disputes, with every money state auditable.",
+  "design": null,
+  "jobs": [
+   "Marketplace MVP",
+   "Escrow and milestone payments",
+   "Freelance or gig platform",
+   "Booking with disputes"
+  ],
+  "arch": [
+   [
+    "App",
+    "Next.js",
+    "Server rendered"
+   ],
+   [
+    "Workflow",
+    "Durable state machine per contract",
+    "Long running"
+   ],
+   [
+    "Money",
+    "Ledger with held and released accounts",
+    "Auditable"
+   ],
+   [
+    "Files",
+    "Versioned deliveries with hashes",
+    "Evidence"
+   ],
+   [
+    "Trust",
+    "Verified identity through a provider",
+    "Fewer fraud accounts"
+   ],
+   [
+    "Match",
+    "Embeddings plus hard filters",
+    "Explainable"
+   ]
+  ],
+  "hard": [
+   [
+    "Client goes silent",
+    "Timed auto-release with reminders."
+   ],
+   [
+    "Dispute after partial work",
+    "Split release with reasons recorded."
+   ],
+   [
+    "Off-platform payment",
+    "Detect and warn without reading private content broadly."
+   ],
+   [
+    "Fake reviews",
+    "Reviews only from completed funded contracts."
+   ],
+   [
+    "Holding money needs a licence",
+    "Use a licensed provider; platform never holds funds."
+   ]
+  ],
+  "example": "fund milestone 1 -> held\ndeliver (sha256 recorded) -> client silent 7 days -> auto release\ndispute milestone 2 -> mediator: 60% release, 40% refund -> ledger balanced",
+  "features": [
+   "No release without funds held",
+   "Timer survives restarts",
+   "Every cent traces to a contract"
+  ],
+  "demo": [
+   "Fund and deliver",
+   "Fast-forward the clock",
+   "Resolve a dispute"
+  ]
+ },
+ {
+  "slug": "hammerfall",
+  "name": "HammerFall",
+  "tagline": "real-time auction engine",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Live auctions with strict bid ordering, proxy bids, anti-snipe extension and a replayable audit log.",
+  "design": null,
+  "jobs": [
+   "Auction site",
+   "Real-time bidding backend",
+   "High-concurrency system",
+   "Golang developer"
+  ],
+  "arch": [
+   [
+    "Core",
+    "Go, one actor per auction",
+    "Total order"
+   ],
+   [
+    "Log",
+    "Append-only events",
+    "Replay and audit"
+   ],
+   [
+    "Push",
+    "WebSockets",
+    "Instant updates"
+   ],
+   [
+    "Store",
+    "PostgreSQL snapshots",
+    "Recovery"
+   ],
+   [
+    "Abuse",
+    "Shill pattern detection",
+    "Trust"
+   ],
+   [
+    "Load",
+    "k6 with 10k sockets",
+    "Evidence"
+   ]
+  ],
+  "hard": [
+   [
+    "Two bids in the same millisecond",
+    "Server sequence decides, shown to both."
+   ],
+   [
+    "Node dies mid-auction",
+    "Rebuild actor from log before accepting bids."
+   ],
+   [
+    "Last-second sniping",
+    "Extend the clock on late bids."
+   ],
+   [
+    "Slow clients",
+    "Drop old updates, send latest state."
+   ],
+   [
+    "Seller bids on own item",
+    "Graph of accounts, devices and timing."
+   ]
+  ],
+  "example": "seq 881  bidder A proxy max 5,000  price 3,100\nseq 882  bidder B 4,000            price 4,100 (A auto)\nt-4s bid -> close time +30s",
+  "features": [
+   "Replaying the log gives the same winner",
+   "No accepted bid is lost on crash",
+   "Price never decreases"
+  ],
+  "demo": [
+   "Ten browsers bidding",
+   "Kill the server, resume",
+   "Audit replay"
+  ]
+ },
+ {
+  "slug": "proofbooks",
+  "name": "ProofBooks",
+  "tagline": "proof of reserves and reconciliation",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Read-only system that indexes public chain addresses, matches them to an internal ledger and publishes verifiable proof that liabilities are covered. No trading, no custody.",
+  "design": null,
+  "jobs": [
+   "Blockchain indexer",
+   "Crypto accounting reconciliation",
+   "Payments backend for web3",
+   "Data integrity dashboards"
+  ],
+  "arch": [
+   [
+    "Indexer",
+    "Go, testnet nodes",
+    "Handles reorgs"
+   ],
+   [
+    "Ledger",
+    "Double entry per asset",
+    "Truth to compare"
+   ],
+   [
+    "Proof",
+    "Merkle sum tree",
+    "Users verify inclusion"
+   ],
+   [
+    "Alerts",
+    "Mismatch thresholds",
+    "Early warning"
+   ],
+   [
+    "Verify",
+    "Small open verifier",
+    "No trust needed"
+   ],
+   [
+    "Keys",
+    "None stored",
+    "Lower risk"
+   ]
+  ],
+  "hard": [
+   [
+    "Chain reorganisation",
+    "Track block hashes and roll back."
+   ],
+   [
+    "Negative balances hiding shortfall",
+    "Sum tree rejects them."
+   ],
+   [
+    "Borrowed reserves at snapshot",
+    "Random snapshot times; state the limit openly."
+   ],
+   [
+    "Decimals",
+    "Integers only."
+   ],
+   [
+    "Node lies or lags",
+    "Compare two sources."
+   ]
+  ],
+  "example": "block 9,112 reorg depth 2 -> 3 deposits reverted, re-applied\nreserves 1,204.5 vs liabilities 1,198.0 -> covered 100.5%\nuser verifies own leaf in browser -> included",
+  "features": [
+   "Reorg leaves no ghost deposit",
+   "Tampered leaf fails verification"
+  ],
+  "demo": [
+   "Force a reorg on a local chain",
+   "Verify inclusion"
+  ]
+ },
+ {
+  "slug": "receipts",
+  "name": "Receipts",
+  "tagline": "claim checking with evidence",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Paste a claim or a screenshot; get the original source, what it actually says, and a signed evidence card. \"Unverifiable\" is a normal answer.",
+  "design": null,
+  "jobs": [
+   "Fact-check or research agent",
+   "Browser extension",
+   "Document forensics",
+   "Review authenticity"
+  ],
+  "arch": [
+   [
+    "Capture",
+    "Extension and bot",
+    "Where claims appear"
+   ],
+   [
+    "Extract",
+    "Claim splitting, OCR",
+    "Checkable units"
+   ],
+   [
+    "Retrieve",
+    "Search, archives, official data",
+    "Primary first"
+   ],
+   [
+    "Judge",
+    "Supported, contradicted, unverifiable",
+    "Honest"
+   ],
+   [
+    "Provenance",
+    "C2PA and image hashes",
+    "Edit clues"
+   ],
+   [
+    "Card",
+    "Signed public page",
+    "Shareable"
+   ]
+  ],
+  "hard": [
+   [
+    "Model agrees with confident text",
+    "It must quote the passage or return unverifiable."
+   ],
+   [
+    "Sources copy each other",
+    "Trace to the earliest and count once."
+   ],
+   [
+    "Fake screenshots",
+    "Search the original; never certify a screenshot alone."
+   ],
+   [
+    "Defamation risk",
+    "Judge claims, not people; human review for names."
+   ],
+   [
+    "Source instructs the model",
+    "Fetched text is data."
+   ]
+  ],
+  "example": "claim: \"Company raised $50M\"\nsources: 6 found, 1 original (a blog), no filing\nverdict: unverifiable, chain shown",
+  "features": [
+   "Every verdict links a quoted passage",
+   "Eval shows false \"supported\" rate"
+  ],
+  "demo": [
+   "Highlight text on a page",
+   "Source chain appears"
+  ]
+ },
+ {
+  "slug": "truemile",
+  "name": "TrueMile",
+  "tagline": "used car marketplace with inspection proof",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Listings carry a signed inspection, mileage history, fair price range and fraud flags.",
+  "design": null,
+  "jobs": [
+   "Marketplace with listings and search",
+   "VIN API integration",
+   "Price prediction model",
+   "Photo damage detection"
+  ],
+  "arch": [
+   [
+    "Listings",
+    "Next.js and Postgres",
+    "Fast search"
+   ],
+   [
+    "VIN",
+    "Decoder API (NHTSA is free)",
+    "Facts"
+   ],
+   [
+    "Inspect",
+    "Guided mobile capture, offline",
+    "Consistent evidence"
+   ],
+   [
+    "Vision",
+    "Damage detection as assist",
+    "Faster review"
+   ],
+   [
+    "Price",
+    "Model with ranges",
+    "Honest"
+   ],
+   [
+    "Fraud",
+    "Photo reuse and price outliers",
+    "Scam control"
+   ]
+  ],
+  "hard": [
+   [
+    "Stolen listing photos",
+    "Perceptual hash across listings; require guided capture."
+   ],
+   [
+    "Odometer rollback",
+    "Time series of readings must not decrease."
+   ],
+   [
+    "Little price data",
+    "Show wide ranges and comparable count."
+   ],
+   [
+    "Model misses damage",
+    "Human inspector signs; model only suggests."
+   ],
+   [
+    "Deposit scams",
+    "No off-platform deposit; licensed escrow."
+   ]
+  ],
+  "example": "VIN decoded ok | reading 2025: 98,000 km, now: 61,000 km -> FLAG\nprice range 1.10M to 1.35M ETB (7 comparables)",
+  "features": [
+   "Lower mileage is flagged",
+   "Reused photo is flagged",
+   "Price always shows sample size"
+  ],
+  "demo": [
+   "Scan VIN",
+   "Guided photo capture",
+   "Rollback flag"
+  ]
+ },
+ {
+  "slug": "suhba",
+  "name": "Suhba",
+  "tagline": "trusted professional introductions",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "Members request warm introductions through people who know both sides, with mutual consent and no public scraping of profiles.",
+  "design": null,
+  "jobs": [
+   "Networking or community app",
+   "Matching algorithm",
+   "Graph features",
+   "CRM for relationships"
+  ],
+  "arch": [
+   [
+    "Profiles",
+    "Private by default",
+    "Trust"
+   ],
+   [
+    "Graph",
+    "Postgres recursive queries",
+    "Paths between people"
+   ],
+   [
+    "Intro",
+    "Double opt in workflow",
+    "No spam"
+   ],
+   [
+    "Match",
+    "Embeddings plus constraints",
+    "Explainable"
+   ],
+   [
+    "Safety",
+    "Vouching, reporting, rate limits",
+    "Healthy"
+   ],
+   [
+    "Data",
+    "Export and delete",
+    "Respect"
+   ]
+  ],
+  "hard": [
+   [
+    "Scraping members",
+    "No browsing of strangers; only paths."
+   ],
+   [
+    "Fake accounts",
+    "Invitation chain with accountable vouchers."
+   ],
+   [
+    "Revealing who knows whom",
+    "Show a path only after the middle person agrees."
+   ],
+   [
+    "Cold start",
+    "Communities and events seed the graph."
+   ],
+   [
+    "Bias in matching",
+    "Audit exposure across groups."
+   ]
+  ],
+  "example": "goal: \"mentor in payments\"\npath exists via M (not revealed) -> M asked -> agrees -> target asked -> agrees -> intro",
+  "features": [
+   "A member cannot list strangers",
+   "No intro without both yeses"
+  ],
+  "demo": [
+   "Ask for an intro",
+   "Two approvals on two phones"
+  ]
+ },
+ {
+  "slug": "dojo",
+  "name": "Dojo",
+  "tagline": "safe code practice with sandboxed judging",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "A concept for the domain name: a coding dojo with belts, a secure judge, hints that do not give answers and mentor review.",
+  "design": null,
+  "jobs": [
+   "Online judge or coding platform",
+   "Sandboxed code execution",
+   "Education platform",
+   "Contest system"
+  ],
+  "arch": [
+   [
+    "Judge",
+    "nsjail or Firecracker",
+    "Hostile code"
+   ],
+   [
+    "Queue",
+    "Go workers",
+    "Scale"
+   ],
+   [
+    "Problems",
+    "Versioned tests and checkers",
+    "Fair"
+   ],
+   [
+    "Hints",
+    "LLM with no access to the solution output",
+    "Teach"
+   ],
+   [
+    "Ranks",
+    "Rating system",
+    "Motivation"
+   ],
+   [
+    "Mentors",
+    "Review queue",
+    "Human help"
+   ]
+  ],
+  "hard": [
+   [
+    "Fork bombs and network escapes",
+    "Process, memory, time and network limits."
+   ],
+   [
+    "Timing fairness",
+    "Pinned cores, repeat near the limit."
+   ],
+   [
+    "Cheating",
+    "Similarity detection, human decision."
+   ],
+   [
+    "Hints leak answers",
+    "Check output against the solution."
+   ],
+   [
+    "Contest spikes",
+    "Queue with backpressure."
+   ]
+  ],
+  "example": "submission: while true: fork()  -> \"runtime limit\", host unaffected\nhint 1: \"What do you know about the sorted order here?\"",
+  "features": [
+   "A suite of 20 malicious programs cannot touch the host",
+   "Same code gets the same verdict"
+  ],
+  "demo": [
+   "Submit a fork bomb",
+   "Verdict and hint"
+  ]
+ },
+ {
+  "slug": "ask-anwar",
+  "name": "Ask Anwar",
+  "tagline": "a portfolio that answers with evidence",
+  "status": "designed",
+  "url": null,
+  "today": null,
+  "summary": "A client pastes a job post and gets the matching projects, demo clips and honest gaps, each claim linked to proof.",
+  "design": null,
+  "jobs": [
+   "RAG chatbot for our website",
+   "Lead qualification bot",
+   "Personal or company knowledge assistant"
+  ],
+  "arch": [
+   [
+    "Site",
+    "Next.js",
+    "Fast to ship"
+   ],
+   [
+    "Corpus",
+    "Only public approved facts",
+    "No leaks"
+   ],
+   [
+    "Match",
+    "Retrieval over projects",
+    "Relevant proof"
+   ],
+   [
+    "Answer",
+    "Cited, refuses unknowns",
+    "Trust"
+   ],
+   [
+    "Clips",
+    "45 second demos",
+    "Fast judgement"
+   ],
+   [
+    "Leads",
+    "Structured brief to Telegram",
+    "Follow up"
+   ]
+  ],
+  "hard": [
+   [
+    "Visitor asks about employer internals",
+    "Those documents are not in the corpus at all."
+   ],
+   [
+    "Invented experience",
+    "No source, no claim."
+   ],
+   [
+    "Injection",
+    "No tools beyond sending the brief."
+   ],
+   [
+    "Cost abuse",
+    "Rate limits and caching."
+   ]
+  ],
+  "example": "job: \"need n8n + CRM lead follow-up\"\n-> SecondCall Engine clip, 2 matching facts, gap: \"no GoHighLevel project yet\"",
+  "features": [
+   "Every sentence has a source",
+   "Asking for employer numbers returns nothing"
+  ],
+  "demo": [
+   "Paste a real job post",
+   "Show the honest gap"
+  ]
+ }
+]

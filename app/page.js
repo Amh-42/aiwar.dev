@@ -206,7 +206,7 @@ export default async function Page() {
           <h2 className="h-hand rise">Four things at once</h2>
           <p className="note-text rise" style={{ maxWidth: '58ch', fontSize: '1.1rem' }}>
             Two jobs and two of my own. People keep asking how they connect. They connect more than
-            they should, which is the red string.
+            they should, which is the red string. <Link href="/work">See all the work →</Link>
           </p>
 
           <div className="board">
