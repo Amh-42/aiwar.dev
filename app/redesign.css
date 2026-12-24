@@ -70,3 +70,7 @@ section { padding-block: clamp(3.5rem, 7vw, 6rem); }
 
 .hero-news { margin: 0.4rem auto; font-size: 0.9rem; max-width: 46ch; }
 @media (min-width: 901px) { .pinboard { height: clamp(700px, 88svh, 820px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .board-thread path { animation: none; }
+}

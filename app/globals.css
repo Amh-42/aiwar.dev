@@ -255,92 +255,7 @@ a:hover {
   line-height: 1.3;
 }
 
-.hero-scroll {
-  display: block;
-  text-align: center;
-  margin-top: 2.6rem;
-  font-family: var(--f-note), cursive;
-  font-size: 0.9rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--pencil);
-  text-decoration: none;
-}
-
-.hero-scroll span {
-  display: block;
-  font-size: 1.4rem;
-  margin-top: 0.2rem;
-  animation: bob 2.4s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
-
 /* Hero pinned notes — the signature: paper on the wall, on thread */
-.hero-note {
-  position: absolute;
-  width: 190px;
-  padding: 1.05rem 1rem 0.95rem;
-  box-shadow: var(--shadow-lift);
-  z-index: 4;
-}
-
-.hero-note h2 {
-  font-family: var(--f-hand), cursive;
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin: 0 0 0.25rem;
-  line-height: 1.1;
-}
-
-.hero-note p {
-  font-family: var(--f-note), cursive;
-  font-size: 0.87rem;
-  line-height: 1.45;
-  margin: 0;
-  color: #33312c;
-}
-
-.hero-note--a {
-  top: 42%;
-  left: 1%;
-  transform: rotate(-4deg);
-  background: var(--note-yellow);
-}
-
-.hero-note--b {
-  bottom: 30%;
-  right: 1%;
-  transform: rotate(3.2deg);
-  background: var(--note-blue);
-}
-
-.hero-note .string {
-  position: absolute;
-  top: -6px;
-  width: 96px;
-  height: 78px;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.hero-note--a .string { right: -92px; }
-.hero-note--b .string { left: -92px; transform: scaleX(-1); }
-
-.hero-note .string path {
-  fill: none;
-  stroke: var(--thread);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.3));
-}
-
-@media (max-width: 1100px) {
-  .hero-note { display: none; }
-}
 
 /* ---------- Pinned notes ------------------------------ */
 
@@ -441,67 +356,6 @@ a:hover {
 }
 
 /* The red thread linking related ventures */
-.thread-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  overflow: visible;
-}
-
-.thread-layer path {
-  fill: none;
-  stroke: var(--thread);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.32));
-  opacity: 0.9;
-}
-
-/* ---------- Annotations (arrow + hand label) ---------- */
-
-.annot {
-  position: absolute;
-  font-family: var(--f-note), cursive;
-  color: var(--graphite);
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  line-height: 1.4;
-  max-width: 21ch;
-  pointer-events: none;
-}
-
-.annot b {
-  display: block;
-  font-family: var(--f-hand), cursive;
-  font-weight: 700;
-  font-size: 1.45em;
-  color: var(--ink);
-  margin-bottom: 0.1em;
-}
-
-.annot--tl { top: 2%; left: 0; text-align: left; }
-.annot--tr { top: 4%; right: 0; text-align: right; }
-.annot--bl { bottom: 4%; left: 0; }
-.annot--br { bottom: 2%; right: 0; text-align: right; }
-
-.annot svg {
-  display: block;
-  width: 74px;
-  height: 46px;
-  stroke: var(--graphite);
-  stroke-width: 2;
-  fill: none;
-  opacity: 0.72;
-}
-
-.annot--tr svg,
-.annot--br svg { margin-left: auto; }
-
-@media (max-width: 950px) {
-  .annot { display: none; }
-}
 
 /* ---------- Asset placeholders ------------------------ */
 
@@ -691,7 +545,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { opacity: 1; transform: none; transition: none; }
-  .hero-scroll span { animation: none; }
   .board .note { transition: none; }
 }
 
@@ -699,7 +552,6 @@ footer {
 
 @media (max-width: 640px) {
   .wall-grid { background-size: 42px 42px; }
-  .thread-layer { display: none; }
   .channel { transform: none; }
   .board .note:nth-child(n) { transform: none; }
   .board .note.rise.in:nth-child(n) { transform: none; }
@@ -758,61 +610,6 @@ footer {
 .topnav a:hover,
 .topnav a[aria-current='page'] {
   border-bottom-color: var(--thread);
-}
-
-/* ---------- Hero join card ---------------------------- */
-
-.hero-join {
-  position: relative;
-  max-width: 34rem;
-  margin: clamp(1.6rem, 4vw, 2.6rem) auto 0;
-  padding: 1.7rem 1.6rem 1.4rem;
-  background: var(--note-white);
-  border: 1px solid rgba(27, 26, 23, 0.14);
-  box-shadow: var(--shadow-lift);
-  transform: rotate(-0.5deg);
-}
-
-.hero-join::before {
-  /* the ruled line of an index card */
-  content: '';
-  position: absolute;
-  inset: 0.55rem 0.55rem auto;
-  height: 1px;
-  background: rgba(35, 64, 143, 0.28);
-}
-
-.hero-join-kicker {
-  margin: 0 0 0.3rem;
-  font-family: var(--f-note), cursive;
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--pencil);
-}
-
-.hero-join-h {
-  margin: 0 0 0.6rem;
-  font-family: var(--f-hand), cursive;
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
-  line-height: 1;
-  color: var(--ink);
-}
-
-.hero-join-p {
-  margin: 0 0 1.1rem;
-  font-family: var(--f-type), monospace;
-  font-size: 0.93rem;
-  line-height: 1.62;
-  color: var(--graphite);
-  max-width: none;
-}
-
-.hero-join-foot {
-  margin: 0.9rem 0 0;
-  font-family: var(--f-note), cursive;
-  font-size: 0.95rem;
-  color: var(--pencil);
 }
 
 /* ---------- Subscribe form ---------------------------- */
@@ -1365,9 +1162,5 @@ footer {
 @media (max-width: 780px) {
   .foot-lead {
     grid-template-columns: 1fr;
-  }
-
-  .hero-join {
-    transform: none;
   }
 }
