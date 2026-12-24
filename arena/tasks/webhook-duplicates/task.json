@@ -1,0 +1,12 @@
+{
+  "id": "webhook-duplicates",
+  "version": 1,
+  "prompt": "A payment webhook is sometimes delivered more than once and customers get credited twice. Fix balance() in handler.py. See README.md.",
+  "solution": "handler.py",
+  "function": "balance",
+  "hidden": [
+    { "args": [[{ "id": "evt_1", "amount": 500 }, { "id": "evt_1", "amount": 500 }, { "id": "evt_1", "amount": 500 }, { "id": "evt_1", "amount": 500 }, { "id": "evt_1", "amount": 500 }]], "expect": 500 },
+    { "args": [[{ "id": "a", "amount": 100 }, { "id": "b", "amount": 100 }, { "id": "a", "amount": 100 }]], "expect": 200 },
+    { "args": [[]], "expect": 0 }
+  ]
+}
