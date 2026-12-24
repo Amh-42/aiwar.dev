@@ -1,0 +1,72 @@
+/* The wall, lighter. Loaded after globals.css. */
+:root {
+  --paper: #e3e2de;
+  --paper-lit: #f3f2ee;
+  --f-note: var(--f-type);
+}
+.wall-grain { opacity: 0.22; }
+.wall-vignette { opacity: 0.25; }
+.wall-grid { mask-image: none; -webkit-mask-image: none; opacity: 0.45; }
+.eyebrow { text-transform: none; letter-spacing: 0; }
+section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+
+/* ---------- Home board ---------- */
+.home-hero { padding-block: 1.5rem 3rem; }
+.pinboard { position: relative; height: clamp(620px, 82svh, 760px); margin-top: 1rem; }
+.pinboard-centre { position: absolute; left: 24%; right: 24%; top: 4%; text-align: center; }
+.pinboard-centre .lockup-l1,
+.pinboard-centre .lockup-l2 { font-size: clamp(5rem, 14vw, 11rem); }
+.pinboard-centre .dot { top: 46%; }
+.hero-name { font-family: var(--f-type), sans-serif; font-size: 1.35rem; font-weight: 600; margin: 1.6rem auto 0.3rem; }
+.hero-name span { display: block; font-size: 1rem; font-weight: 400; color: var(--pencil); }
+.hero-line { margin: 0 auto 1.2rem; max-width: 36ch; color: var(--graphite); }
+.pinboard-centre .subscribe,
+.pinboard-centre form { margin-inline: auto; }
+
+.board-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.board-thread path {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.25));
+  animation: tie 1.1s ease-out both;
+}
+@keyframes tie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.pinned {
+  position: absolute;
+  width: clamp(190px, 21%, 250px);
+  padding: 1.3rem 1.1rem 1rem;
+  background: var(--note-white);
+  box-shadow: var(--shadow-lift);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+.pinned:active { cursor: grabbing; z-index: 2; box-shadow: 0 22px 36px rgba(0, 0, 0, 0.28); }
+.pinned--yellow { background: var(--note-yellow); }
+.pinned--blue { background: var(--note-blue); }
+.pinned h2 { font-family: var(--f-hand), cursive; font-size: 1.7rem; line-height: 1.1; margin: 0 0 0.3rem; }
+.pinned p { font-size: 0.9rem; line-height: 1.45; margin: 0 0 0.5rem; }
+.pinned a { font-size: 0.85rem; font-weight: 600; }
+
+.pinboard-hint { position: absolute; bottom: -0.5rem; left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: 0.85rem; color: var(--pencil); }
+.pinboard-hint button { font: inherit; background: none; border: 0; border-bottom: 2px solid var(--thread); padding: 0; cursor: pointer; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .pinboard { height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+  .pinboard-centre { position: static; grid-column: 1 / -1; }
+  .pinned { position: static; width: auto; cursor: auto; touch-action: auto; user-select: auto; }
+  .board-thread, .pinboard-hint { display: none; }
+}
+
+/* ---------- Work filters ---------- */
+.work-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.8rem; }
+.work-tools input { flex: 1 1 240px; font: inherit; padding: 0.65rem 0.9rem; background: var(--note-white); border: 1.5px solid var(--ink); }
+.work-tools button { font: inherit; font-size: 0.9rem; padding: 0.55rem 0.9rem; background: transparent; border: 1.5px solid var(--ink); cursor: pointer; }
+.work-tools button[aria-pressed='true'] { background: var(--ink); color: var(--paper-lit); }
+
+.hero-news { margin: 0.4rem auto; font-size: 0.9rem; max-width: 46ch; }
+@media (min-width: 901px) { .pinboard { height: clamp(700px, 88svh, 820px); } }

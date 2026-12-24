@@ -79,8 +79,8 @@ export default function Footer({ topics = [] }) {
                 <span className="fcol-note">the whole board</span>
               </li>
               <li>
-                <Link href="/#ventures">Four things at once</Link>
-                <span className="fcol-note">two jobs, two of my own</span>
+                <Link href="/#ventures">Running today</Link>
+                <span className="fcol-note">what you can open now</span>
               </li>
               <li>
                 <Link href="/#side">And the rest of it</Link>
