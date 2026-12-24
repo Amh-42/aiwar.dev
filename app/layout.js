@@ -1,5 +1,6 @@
-import { Anton, Caveat, Architects_Daughter, Courier_Prime } from 'next/font/google';
+import { Anton, Caveat, Instrument_Sans } from 'next/font/google';
 import './globals.css';
+import './redesign.css';
 
 // Display — heavy condensed grotesque, gets an ink-texture mask in CSS.
 const anton = Anton({
@@ -17,18 +18,8 @@ const caveat = Caveat({
   display: 'swap',
 });
 
-// The second hand — a drafting pen. Annotations, arrow labels, margin notes.
-const architects = Architects_Daughter({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--f-note',
-  display: 'swap',
-});
-
-// Typewriter. Body copy and labels — the "typed on paper" register.
-const courier = Courier_Prime({
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
+// Body copy and labels.
+const body = Instrument_Sans({
   subsets: ['latin'],
   variable: '--f-type',
   display: 'swap',
@@ -55,7 +46,7 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  const cls = [anton.variable, caveat.variable, architects.variable, courier.variable].join(' ');
+  const cls = [anton.variable, caveat.variable, body.variable].join(' ');
 
   return (
     <html lang="en" className={cls}>
